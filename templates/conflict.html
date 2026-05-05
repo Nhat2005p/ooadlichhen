@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width: 650px; margin: 4rem auto; border-top: 5px solid #ef4444; text-align: center;">
+    <!-- Icon Cảnh báo với hiệu ứng xoay nhẹ -->
+    <div class="icon-wrap" style="background: rgba(239, 68, 68, 0.1); width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+        <i class="fas fa-exclamation-triangle fa-3x" style="color: #ef4444;"></i>
+    </div>
+
+    <h2 style="color: #ef4444; margin-bottom: 1rem;">⚠️ Xung đột lịch hẹn!</h2>
+    
+    <div style="background: rgba(15, 23, 42, 0.5); padding: 1.5rem; border-radius: 12px; border: 1px solid rgba(239, 68, 68, 0.2); margin-bottom: 2rem;">
+        <p style="margin: 0; color: var(--text-muted);">Hệ thống phát hiện bạn đã có lịch:</p>
+        <h3 style="margin: 0.5rem 0; color: var(--text-primary);">"{{ conflict.name }}"</h3>
+        <p style="margin: 0; font-size: 0.9rem;">
+            <i class="far fa-clock"></i> {{ conflict.start_time.strftime('%H:%M') }} - {{ conflict.end_time.strftime('%H:%M') }}
+            <span style="margin: 0 10px;">|</span>
+            <i class="fas fa-map-marker-alt"></i> {{ conflict.location }}
+        </p>
+    </div>
+
+    <p style="color: var(--text-muted); margin-bottom: 2rem;">Bạn muốn thực hiện hành động nào tiếp theo?</p>
+
+    <div style="display: flex; gap: 15px; justify-content: center;">
+        <!-- Nút Thay thế với hiệu ứng Shimmer -->
+        <a href="/confirm_replace" class="btn btn-red" style="padding: 1rem 2rem;">
+            <i class="fas fa-exchange-alt"></i> Thay thế lịch cũ
+        </a>
+        
+        <!-- Nút Quay lại -->
+        <a href="/add" class="btn" style="background: #64748b; padding: 1rem 2rem;">
+            <i class="fas fa-undo"></i> Chọn thời gian khác
+        </a>
+    </div>
+</div>
+{% endblock %}

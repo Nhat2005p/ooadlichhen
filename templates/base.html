@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <!-- Thêm Font Awesome cho Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <title>DUT Calendar - Pro UI</title>
+</head>
+<body>
+    <nav>
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <div class="icon-wrap" style="background: var(--accent); padding: 8px; border-radius: 10px;">
+                <i class="fas fa-calendar-alt fa-lg"></i>
+            </div>
+            <h2 style="margin: 0; background: linear-gradient(to right, #3b82f6, #6366f1); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">DUT Calendar</h2>
+        </div>
+        <div style="display: flex; gap: 20px; align-items: center;">
+            <a href="/" style="color: var(--text-primary); text-decoration: none;">Trang chủ</a>
+            <a href="/add" class="btn"><i class="fas fa-plus"></i> Thêm mới</a>
+            <button onclick="toggleTheme()" class="btn" style="background: transparent; border: 1px solid var(--border-glass);">
+                <i class="fas fa-moon" id="theme-icon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+
+    <script>
+        // Theme Persistence
+        function toggleTheme() {
+            const body = document.body;
+            const icon = document.getElementById('theme-icon');
+            if (body.style.filter === 'invert(1)') {
+                body.style.filter = 'none';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.style.filter = 'invert(1)';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+        
+        // Apply saved theme on load
+        window.onload = () => {
+            if(localStorage.getItem('theme') === 'light') toggleTheme();
+        };
+    </script>
+</body>
+</html>

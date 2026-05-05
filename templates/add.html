@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card" style="max-width: 600px; margin: 2rem auto;">
+    <h3 style="text-align: center;"><i class="fas fa-calendar-plus" style="margin-right: 10px; color: var(--accent);"></i> Thêm cuộc hẹn mới</h3>
+    <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">Vui lòng điền đầy đủ thông tin để hệ thống kiểm tra trùng lịch</p>
+    
+    <form method="POST">
+        <div style="margin-bottom: 15px;">
+            <label><i class="fas fa-tag"></i> Tên cuộc hẹn</label>
+            <input type="text" name="name" placeholder="Ví dụ: Họp nhóm PBL5" required>
+        </div>
+        
+        <div style="margin-bottom: 15px;">
+            <label><i class="fas fa-location-dot"></i> Địa điểm</label>
+            <input type="text" name="location" placeholder="Ví dụ: Library Zone A">
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+            <div>
+                <label><i class="fas fa-hourglass-start"></i> Bắt đầu</label>
+                <input type="datetime-local" name="start_time" required>
+            </div>
+            <div>
+                <label><i class="fas fa-hourglass-end"></i> Kết thúc</label>
+                <input type="datetime-local" name="end_time" required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn" style="width: 100%; justify-content: center; margin-top: 20px; padding: 1.2rem;">
+            Tạo lịch hẹn ngay <i class="fas fa-arrow-right"></i>
+        </button>
+    </form>
+</div>
+{% endblock %}

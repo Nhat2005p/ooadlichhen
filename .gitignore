@@ -1,0 +1,31 @@
+# Môi trường ảo (Virtual Environments)
+# Không đẩy thư viện cài đặt lên vì mỗi máy sẽ tự cài lại qua pip
+venv/
+.venv/
+env/
+bin/
+include/
+lib/
+share/
+
+# File thực thi và cache của Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Cấu hình của trình soạn thảo (VS Code, PyCharm)
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# File hệ thống rác
+.DS_Store
+Thumbs.db
+
+# File dữ liệu tạm hoặc log (nếu có)
+*.log
+instance/
+.pytest_cache/
